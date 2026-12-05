@@ -1,0 +1,7 @@
+# ThisForOldPc zram swap. Read by zram-tools' /usr/sbin/zramswap.
+#
+# Half of RAM, lz4 because it is cheaper than zstd on a Centrino-class CPU.
+# Priority 100 puts zram ahead of a slow disk swap, never hibernate to it.
+PERCENTAGE=50
+ALGO=lz4
+PRIORITY=100

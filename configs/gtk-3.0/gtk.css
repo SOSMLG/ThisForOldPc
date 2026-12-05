@@ -1,0 +1,230 @@
+/* Graphite Amber for GTK3 apps such as PCManFM and file dialogs.
+   Static CSS only: parsed once per app. No daemon, no theme engine, no extra package. */
+
+@define-color theme_bg_color #14171C;
+@define-color theme_fg_color #E8E3D9;
+@define-color theme_base_color #0B0D10;
+@define-color theme_text_color #E8E3D9;
+@define-color theme_selected_bg_color #E5484D;
+@define-color theme_selected_fg_color #0B0D10;
+@define-color insensitive_bg_color #14171C;
+@define-color insensitive_fg_color #6E7178;
+@define-color borders #2C313A;
+@define-color unfocused_borders #1D2127;
+@define-color warning_color #E5484D;
+@define-color error_color #B3383D;
+@define-color success_color #7FA86B;
+
+* {
+    outline-color: #E5484D;
+    outline-style: solid;
+    outline-width: 1px;
+    outline-offset: -2px;
+    text-shadow: none;
+}
+
+.background,
+window,
+dialog {
+    background-color: #14171C;
+    color: #E8E3D9;
+}
+
+headerbar,
+.titlebar,
+toolbar,
+.action-bar {
+    background-image: none;
+    background-color: #14171C;
+    color: #E8E3D9;
+    border-color: #2C313A;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+headerbar .title,
+headerbar .subtitle {
+    color: #E8E3D9;
+}
+
+button {
+    background-image: none;
+    background-color: #1D2127;
+    border: 1px solid #2C313A;
+    border-radius: 3px;
+    box-shadow: none;
+    color: #E8E3D9;
+    text-shadow: none;
+}
+
+button:hover {
+    background-color: #2C3138;
+    border-color: #3F454E;
+}
+
+button:active,
+button:checked,
+button:checked:hover {
+    background-color: #E5484D;
+    border-color: #E5484D;
+    color: #0B0D10;
+}
+
+button:disabled,
+button.flat:disabled {
+    background-color: #14171C;
+    color: #6E7178;
+}
+
+entry,
+spinbutton,
+combobox button {
+    background-image: none;
+    background-color: #0B0D10;
+    border: 1px solid #2C313A;
+    border-radius: 3px;
+    box-shadow: none;
+    color: #E8E3D9;
+}
+
+entry:focus,
+spinbutton:focus {
+    border-color: #E5484D;
+}
+
+menu,
+.menu,
+.context-menu,
+popover,
+popover.background {
+    background-color: #14171C;
+    border: 1px solid #2C313A;
+    border-radius: 3px;
+    box-shadow: none;
+    color: #E8E3D9;
+}
+
+menuitem,
+modelbutton {
+    border-radius: 0;
+    color: #E8E3D9;
+}
+
+menuitem:hover,
+modelbutton:hover {
+    background-color: #E5484D;
+    color: #0B0D10;
+}
+
+menu separator,
+separator {
+    background-color: #2C313A;
+    min-width: 1px;
+    min-height: 1px;
+}
+
+treeview.view,
+list,
+.view {
+    background-color: #0B0D10;
+    color: #E8E3D9;
+}
+
+treeview.view:selected,
+list row:selected,
+.view:selected,
+row:selected {
+    background-color: #E5484D;
+    color: #0B0D10;
+}
+
+treeview.view:hover,
+row:hover {
+    background-color: #1D2127;
+}
+
+scrollbar {
+    background-color: #0B0D10;
+    border: none;
+}
+
+scrollbar slider {
+    background-color: #2C313A;
+    border-radius: 0;
+    min-width: 8px;
+    min-height: 8px;
+}
+
+scrollbar slider:hover {
+    background-color: #4A5058;
+}
+
+progressbar trough {
+    background-color: #0B0D10;
+    border: 1px solid #2C313A;
+    border-radius: 0;
+}
+
+progressbar progress {
+    background-color: #E5484D;
+    border-radius: 0;
+}
+
+tooltip {
+    background-color: #1D2127;
+    border: 1px solid #2C313A;
+    border-radius: 3px;
+    color: #E8E3D9;
+}
+
+tooltip.background {
+    background-color: #1D2127;
+}
+
+statusbar {
+    background-color: #14171C;
+    color: #8A8F98;
+}
+
+notebook tab {
+    background-color: #14171C;
+    border-color: #2C313A;
+    color: #8A8F98;
+}
+
+notebook tab:checked {
+    background-color: #1D2127;
+    border-bottom-color: #E5484D;
+    color: #E8E3D9;
+}
+
+scale highlight {
+    background-color: #E5484D;
+}
+
+scale slider {
+    background-color: #E8E3D9;
+    border: 1px solid #2C313A;
+    border-radius: 50%;
+}
+
+link,
+*:link {
+    color: #7E9CBF;
+}
+
+.error {
+    color: #B3383D;
+}
+
+.warning {
+    color: #E5484D;
+}
+
+.success {
+    color: #7FA86B;
+}
+
+.dim-label {
+    color: #8A8F98;
+}

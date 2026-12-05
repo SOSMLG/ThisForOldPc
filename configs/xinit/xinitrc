@@ -1,0 +1,42 @@
+#!/bin/sh
+# xinit session for the fixed dwm setup.
+#
+# The daemons live in tfop-session, inside the dbus session, so notifications
+# and portals reach the same bus as the apps. This file only prepares X.
+
+RESOURCES="${XDG_CONFIG_HOME:-$HOME/.config}/X11/Xresources"
+WALLPAPER="${XDG_CONFIG_HOME:-$HOME/.config}/wallpaper/darkmatter.png"
+
+if command -v xrdb >/dev/null 2>&1; then
+    if [ -f "$RESOURCES" ]; then
+        xrdb -merge "$RESOURCES"
+    elif [ -f "$HOME/.Xresources" ]; then
+        xrdb -merge "$HOME/.Xresources"
+    fi
+fi
+
+if command -v xsetroot >/dev/null 2>&1; then
+    xsetroot -cursor_name left_ptr
+fi
+
+if command -v feh >/dev/null 2>&1 && [ -f "$WALLPAPER" ]; then
+    feh --bg-fill "$WALLPAPER"
+elif command -v xsetroot >/dev/null 2>&1; then
+    # No wallpaper tool: still avoid the default grey root window.
+    xsetroot -solid "#0B0D10"
+fi
+
+export TERMINAL=tfop-term
+
+SESSION=/usr/local/bin/tfop-session
+[ -x "$SESSION" ] || SESSION=/usr/local/bin/dwm
+
+if command -v dbus-run-session >/dev/null 2>&1; then
+    exec dbus-run-session -- "$SESSION"
+fi
+
+if command -v dbus-launch >/dev/null 2>&1; then
+    exec dbus-launch --exit-with-session "$SESSION"
+fi
+
+exec "$SESSION"

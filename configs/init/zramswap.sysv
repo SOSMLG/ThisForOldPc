@@ -1,0 +1,24 @@
+#!/bin/sh
+### BEGIN INIT INFO
+# Provides:          zramswap
+# Required-Start:    $local_fs
+# Required-Stop:     $local_fs
+# Default-Start:     2 3 4 5
+# Default-Stop:      0 1 6
+# Short-Description: zram compressed swap (ThisForOldPc)
+# Description:       Runs zram-tools' zramswap helper at boot on sysvinit.
+### END INIT INFO
+
+DAEMON=/usr/sbin/zramswap
+
+[ -x "$DAEMON" ] || exit 0
+
+case "$1" in
+    start|stop|restart|status)
+        "$DAEMON" "$1"
+        ;;
+    *)
+        echo "usage: $0 {start|stop|restart|status}" >&2
+        exit 2
+        ;;
+esac

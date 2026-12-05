@@ -1,0 +1,21 @@
+[global]
+font = "DejaVu Sans Mono 9"
+background = "#14171C"
+foreground = "#E8E3D9"
+frame_color = "#E5484D"
+timeout = 5
+width = 320
+height = 90
+origin = top-right
+offset = 8x8
+notification_limit = 5
+frame_width = 2
+separator_height = 1
+padding = 8
+horizontal_padding = 10
+transparency = 0
+gap_size = 0
+icon_position = off
+alignment = center
+word_wrap = yes
+fullscreen = delay

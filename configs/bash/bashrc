@@ -1,0 +1,74 @@
+# ThisForOldPc bash setup.
+#
+# Light on purpose: no oh-my-bash, no starship, no prompt daemon and no
+# plugin manager. It is a single file that bash reads at startup, so the cost
+# on an old laptop is one small read plus one git call per prompt.
+#
+# install.sh copies this file to ~/.config/tfop/bashrc and adds a guarded
+# source line to ~/.bashrc. Edit the copy under ~/.config if you want changes,
+# or put machine-specific settings in ~/.bashrc.local.
+
+# Interactive shells only. A non-interactive shell must not inherit aliases.
+case $- in
+    *i*) ;;
+    *) return 0 ;;
+esac
+
+# History. Append instead of overwrite so two terminals do not eat each other.
+HISTSIZE=5000
+HISTFILESIZE=10000
+HISTCONTROL=ignoreboth
+shopt -s histappend checkwinsize
+
+# Small conveniences that cost nothing at runtime.
+shopt -s cdspell
+set -o notify
+
+# Git branch for the prompt. Guarded, quiet outside a repository and cheap
+# enough for an old machine: one git call per prompt. Plain text on purpose:
+# bash does not treat \[ or \e from command substitution as zero width, so a
+# colored branch would print the escape text literally.
+_tfop_git() {
+    command -v git >/dev/null 2>&1 || return 0
+    local branch
+    branch=$(git rev-parse --abbrev-ref HEAD 2>/dev/null) || return 0
+    printf ' (%s)' "$branch"
+}
+
+# Two lines: who and where, then the command line. Keeps long paths readable
+# on a small screen without a fancy prompt engine. Truecolor keeps the prompt
+# on the same palette as the bar: subtext for the host, text for the path,
+# accent for the prompt character.
+PS1='\[\e[38;2;138;143;152m\]\u@\h\[\e[0m\] \[\e[38;2;232;227;217m\]\w\[\e[0m\]'
+PS1=$PS1'$(_tfop_git)'
+PS1=$PS1'\n\[\e[38;2;229;72;77m\]\$\[\e[0m\] '
+
+# Aliases. ls and grep color are guarded because a minimal system may have
+# busybox variants that reject the flags.
+if ls --color=auto >/dev/null 2>&1; then
+    alias ls='ls --color=auto'
+fi
+if grep --color=auto '' /dev/null >/dev/null 2>&1; then
+    alias grep='grep --color=auto'
+fi
+alias ll='ls -lh'
+alias la='ls -lah'
+alias l='ls -CF'
+alias ..='cd ..'
+alias ...='cd ../..'
+
+# Neovim is the editor this setup installs.
+if command -v nvim >/dev/null 2>&1; then
+    alias vim='nvim'
+    alias vi='nvim'
+    export EDITOR="${EDITOR:-nvim}"
+    export VISUAL="${VISUAL:-$EDITOR}"
+fi
+
+export PAGER="${PAGER:-less}"
+export LESS='-R'
+
+# Machine-specific additions. Never created by the installer.
+if [ -f "$HOME/.bashrc.local" ]; then
+    . "$HOME/.bashrc.local"
+fi

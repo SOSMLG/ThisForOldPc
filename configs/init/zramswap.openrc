@@ -1,0 +1,35 @@
+#!/sbin/openrc-run
+# ThisForOldPc zram swap for OpenRC.
+#
+# zram-tools ships /usr/sbin/zramswap and /etc/default/zramswap, but on Debian
+# and Devuan it only installs a systemd unit. This wrapper gives OpenRC the
+# same behaviour without touching the systemd side.
+#
+# Installed to /etc/init.d/zramswap only when zram-tools is present.
+
+description="zram compressed swap (ThisForOldPc)"
+
+depend() {
+    after localmount
+    before swap
+}
+
+start() {
+    ebegin "Starting zramswap"
+    /usr/sbin/zramswap start
+    local rc=$?
+    eend $rc
+    return $rc
+}
+
+stop() {
+    ebegin "Stopping zramswap"
+    /usr/sbin/zramswap stop
+    local rc=$?
+    eend $rc
+    return $rc
+}
+
+status() {
+    /usr/sbin/zramswap status
+}

@@ -1,0 +1,130 @@
+/* ThisForOldPc userChrome.css - darkmatter red.
+ *
+ * Palette:
+ *   base    #0B0D10   mantle #14171C   surface #1D2127
+ *   overlay #2C313A   text   #E8E3D9   subtext #8A8F98
+ *   accent  #E5484D   ember  #E8833A
+ *
+ * Firefox's own variables carry most of the theme; the rules below only
+ * square off corners and calm the tab strip. No add-on, no theme engine.
+ * Unknown selectors are ignored by Firefox, so this stays safe across the
+ * ESR and release channels.
+ */
+
+:root {
+    --toolbar-bgcolor: #14171C !important;
+    --toolbar-color: #E8E3D9 !important;
+    --toolbar-field-background-color: #1D2127 !important;
+    --toolbar-field-color: #E8E3D9 !important;
+    --toolbar-field-border-color: #2C313A !important;
+    --toolbar-field-focus-background-color: #0B0D10 !important;
+    --toolbar-field-focus-color: #E8E3D9 !important;
+    --toolbar-field-focus-border-color: #E5484D !important;
+
+    --lwt-accent-color: #0B0D10 !important;
+    --lwt-text-color: #E8E3D9 !important;
+    --lwt-toolbar-field-background-color: #1D2127 !important;
+    --lwt-toolbar-field-color: #E8E3D9 !important;
+
+    --tab-selected-bgcolor: #E5484D !important;
+    --tab-selected-textcolor: #0B0D10 !important;
+    --tab-selected-focus-outline: #0B0D10 !important;
+    --tab-loading-fill: #E8833A !important;
+    --tab-min-height: 30px !important;
+    --tab-border-radius: 0 !important;
+
+    --arrowpanel-background: #14171C !important;
+    --arrowpanel-color: #E8E3D9 !important;
+    --arrowpanel-border-color: #2C313A !important;
+    --panel-separator-color: #2C313A !important;
+
+    --button-bgcolor: #1D2127 !important;
+    --button-color: #E8E3D9 !important;
+    --button-hover-bgcolor: #2C313A !important;
+    --button-active-bgcolor: #E5484D !important;
+
+    --urlbar-box-bgcolor: #1D2127 !important;
+    --urlbar-box-text-color: #E8E3D9 !important;
+    --urlbar-box-hover-bgcolor: #2C313A !important;
+    --urlbar-box-focus-bgcolor: #2C313A !important;
+
+    --focus-outline-color: #E5484D !important;
+    --sidebar-background-color: #0B0D10 !important;
+    --sidebar-text-color: #E8E3D9 !important;
+    --autocomplete-popup-background: #14171C !important;
+    --autocomplete-popup-color: #E8E3D9 !important;
+    --autocomplete-popup-highlight-background: #E5484D !important;
+    --autocomplete-popup-highlight-color: #0B0D10 !important;
+}
+
+#navigator-toolbox {
+    background: #0B0D10 !important;
+    border-bottom: 1px solid #2C313A !important;
+}
+
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar {
+    background: #14171C !important;
+    box-shadow: none !important;
+}
+
+#nav-bar {
+    border-top: 1px solid #2C313A !important;
+}
+
+.tabbrowser-tab .tab-background {
+    border-radius: 0 !important;
+    margin-block: 0 !important;
+}
+
+.tabbrowser-tab[selected] .tab-background {
+    background: #E5484D !important;
+    border: none !important;
+}
+
+.tabbrowser-tab[selected] .tab-label {
+    color: #0B0D10 !important;
+    font-weight: 600 !important;
+}
+
+.tabbrowser-tab:hover:not([selected]) .tab-background {
+    background: #1D2127 !important;
+}
+
+#urlbar,
+#searchbar {
+    border-radius: 0 !important;
+    border: 1px solid #2C313A !important;
+}
+
+#urlbar[focused="true"],
+#searchbar:focus-within {
+    border-color: #E5484D !important;
+}
+
+/* Small screens do not need the history dropdown or the view button. */
+#firefox-view-button,
+#alltabs-button {
+    display: none !important;
+}
+
+/* Square menus and panels to match the flat dwm bar. */
+menupopup,
+panel,
+.panel-arrowcontent,
+#PopupSearchAutoComplete {
+    border-radius: 0 !important;
+}
+
+toolbarbutton,
+.toolbarbutton-1 {
+    border-radius: 0 !important;
+}
+
+#statuspanel-label {
+    background: #14171C !important;
+    color: #8A8F98 !important;
+    border: 1px solid #2C313A !important;
+    border-radius: 0 !important;
+}

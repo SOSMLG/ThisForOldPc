@@ -1,0 +1,30 @@
+! Darkmatter Red terminal theme.
+XTerm*faceName: DejaVu Sans Mono
+XTerm*faceSize: 11
+XTerm*background: #0B0D10
+XTerm*foreground: #E8E3D9
+XTerm*cursorColor: #E5484D
+XTerm*pointerColor: #E5484D
+XTerm*pointerColorBackground: #0B0D10
+XTerm*highlightColor: #E5484D
+XTerm*highlightTextColor: #0B0D10
+XTerm*internalBorder: 10
+XTerm*saveLines: 2000
+XTerm*scrollBar: false
+
+XTerm*color0: #0B0D10
+XTerm*color1: #D2544F
+XTerm*color2: #7FA86B
+XTerm*color3: #E5484D
+XTerm*color4: #6E90B8
+XTerm*color5: #A184B5
+XTerm*color6: #6FA3A6
+XTerm*color7: #C8C3B9
+XTerm*color8: #2C313A
+XTerm*color9: #E5484D
+XTerm*color10: #9FC286
+XTerm*color11: #F0A45E
+XTerm*color12: #8FADC9
+XTerm*color13: #BF9FCD
+XTerm*color14: #8CC2C4
+XTerm*color15: #F5F1E8

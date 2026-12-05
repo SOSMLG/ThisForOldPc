@@ -1,0 +1,39 @@
+/* ThisForOldPc userContent.css - darkmatter red.
+ *
+ * about: pages and scrollbars only. Web pages are never restyled here; the
+ * prefers-color-scheme pref in user.js lets sites choose their own dark mode.
+ */
+
+@-moz-document url("about:blank"), url("about:newtab"), url("about:home"), url("about:privatebrowsing") {
+    html,
+    body {
+        background: #0B0D10 !important;
+        color: #E8E3D9 !important;
+    }
+
+    a {
+        color: #6E90B8 !important;
+    }
+}
+
+@-moz-document url-prefix("about:preferences"), url-prefix("about:addons"), url-prefix("about:config") {
+    :root {
+        --in-content-page-background: #0B0D10 !important;
+        --in-content-page-color: #E8E3D9 !important;
+        --in-content-box-background: #14171C !important;
+        --in-content-box-border-color: #2C313A !important;
+        --in-content-button-background: #1D2127 !important;
+        --in-content-button-background-hover: #2C313A !important;
+        --in-content-button-background-active: #E5484D !important;
+        --in-content-primary-button-background: #E5484D !important;
+        --in-content-primary-button-text-color: #0B0D10 !important;
+        --in-content-accent-color: #E5484D !important;
+        --in-content-link-color: #6E90B8 !important;
+    }
+}
+
+/* Thin dark scrollbars everywhere. */
+* {
+    scrollbar-color: #2C313A #0B0D10;
+    scrollbar-width: thin;
+}

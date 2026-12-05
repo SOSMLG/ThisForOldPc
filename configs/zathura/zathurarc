@@ -1,0 +1,22 @@
+# ThisForOldPc zathura configuration, darkmatter red.
+# Deployed to ~/.config/zathura/zathurarc by install.sh.
+
+set font "DejaVu Sans Mono 10"
+set default-bg "#0B0D10"
+set default-fg "#E8E3D9"
+set statusbar-bg "#14171C"
+set statusbar-fg "#8A8F98"
+set inputbar-bg "#0B0D10"
+set inputbar-fg "#E8E3D9"
+set notification-bg "#14171C"
+set notification-fg "#E8E3D9"
+set notification-error-bg "#B3383D"
+set notification-error-fg "#E8E3D9"
+set notification-warning-bg "#E8833A"
+set notification-warning-fg "#0B0D10"
+set highlight-color "#E5484D"
+set highlight-active-color "#E8833A"
+set selection-clipboard "clipboard"
+set adjust-open "best-fit"
+set scroll-step 80
+set guioptions ""
